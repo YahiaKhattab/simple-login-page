@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Unicorn</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            
+        }
+
+        .full-bleed-image {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-10%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .password-toggle:hover {
+            color: #495057;
+        }
+
+        #password {
+            padding-right: 35px;
+        }
+
+        /* Custom styling for pretty checkbox container */
+        .remember-me-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Fix alignment for pretty checkbox */
+        .pretty.p-switch {
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .pretty .state label {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0.3px;
+            font-weight: 400;
+            padding-left: 5px;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .forgot-password {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0.3px;
+            font-weight: 400;
+            text-decoration: none;
+        }
+
+        .btn-text {
+            font-size: 15px;
+            line-height: 20px;
+            font-family: Roboto, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            vertical-align: middle;
+            margin: 0;
+        }
+
+        /* OFF state: grey background, WHITE circle */
+        .form-check-input {
+            background-color: #f3f3f3 !important;
+            border-color: #f3f3f3 !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3C/svg%3E") !important;
+        }
+
+        /* ON state: blue background, WHITE circle */
+        .form-check-input:checked {
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3C/svg%3E") !important;
+        }
+
+
+        .form-switch .form-check-input {
+            width: 2.2em !important;
+            height: 1.2em !important;
+            background-position: left center !important;
+        }
+
+        .form-switch .form-check-input:checked {
+            background-position: right center !important;
+        }
+
+        /* Mobile-only unicorn images container */
+        .mobile-unicorn-images {
+            display: none;
+        }
+
+        .copy-mvr {
+            transform: translateY(25%);
+        }
+
+        @media screen and (max-width:576px) {
+            .login-pad {
+                padding: 0 !important;
+                margin: 0 !important;
+
+                text-align: left !important;
+            }
+
+            .password-toggle {
+                transform: translateY(-50%);
+            }
+
+            .login-header {
+                margin-top: 20px !important;
+                margin-bottom: 0 !important;
+            }
+
+            /* Hide unicorn images at top on mobile */
+            .desktop-unicorn-images {
+                display: none;
+            }
+
+            /* Show unicorn images at bottom on mobile */
+            .mobile-unicorn-images {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin-top: 110px;
+            }
+
+            footer {
+                top: 15% !important;
+            }
+        }
+                @media screen and (min-width:768px){.container-fluid {
+    padding-left: 0 !important;
+}}
+        @media screen and (min-width:1500px) {
+            footer {
+                top: 9% !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretty-checkbox@3.0/dist/pretty-checkbox.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <section>
+        <div class="container-fluid">
+            <div class="row g-0">
+                <div class="col-md-8 d-none d-sm-block p-0 m-0 position-relative" style="height: 100vh;">
+                    <img src="images/Rectangle 2756.png" alt="boat in the sea pic" class="full-bleed-image">
+                    <p class="text-white"
+                        style="position:absolute;top:93%;left:5%;z-index:1;font-size:12px;margin-left: 8px;font-family: 'Roboto', sans-serif;font-weight: 400;font-size: 12px;line-height: 16px;letter-spacing: -0.4px;">
+                        Photo by <a href="https://unsplash.com/@irrabagon" class="text-white" target="_blank">Alexandr
+                            Popadin</a>
+                    </p>
+                </div>
+                <div class="col-md-4 text-center text-md-start p-5 login-pad">
+                    <!-- Desktop unicorn images (shown on larger screens) -->
+                    <div class="desktop-unicorn-images">
+                        <img src="images/Avatar-UI-Unicorn-V2.png" alt="UI Unicorn logo" class="img-fluid">
+                        <img src="images/Group 3.png" alt="UI Unicorn" class="img-fluid">
+                        <br><br><br>
+                    </div>
+
+                    <div class="login-container">
+                        <h2 class="login-header"
+                            style="font-family: 'Poppins', sans-serif;font-size: 20px;line-height: 28px;letter-spacing: 0px;font-weight: 600;">
+                            Nice to see you again</h2>
+                        <br>
+                        <form>
+                            <div class="mb-3">
+
+                                <label for="email" class="form-label mx-3 d-none d-sm-block"
+                                    style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-size: 11px;font-weight: 400;line-height: 12px;letter-spacing: 0.3px;">
+                                    Login</label>
+                                <input type="text" class="form-control" id="email" placeholder="Email or phone number"
+                                    style="background-color: #f3f3f3;">
+                            </div>
+                            <div class="mb-3 password-wrapper">
+                                <label for="password" class="form-label mx-3 d-none d-sm-block"
+                                    style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-size: 11px;font-weight: 400;line-height: 12px;letter-spacing: 0.3px;">
+                                    Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Enter password"
+                                    style="background-color: #f3f3f3;">
+                                <button type="button" class="password-toggle" id="togglePassword">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>
+                            </div>
+
+                            <div class="remember-me-container">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label forgot-password" for="rememberMe">Remember Me</label>
+                                </div>
+
+                                <a href="#" class="forgot-password">Forgot password?</a>
+                            </div>
+
+                            <button class="btn btn-primary w-100 sign-margin">
+                                <span
+                                    style="font-family: 'Roboto', sans-serif;font-weight: 700;font-size: 15px;line-height: 20px;letter-spacing: 0.3px;">Sign
+                                    in</span>
+                            </button>
+                            <br><br>
+                            <hr>
+                            <br>
+                            <button class="btn btn-primary w-100 bg-black">
+                                <img src="images/Other-Pay-Method.png" alt="google icon"
+                                    style="vertical-align: middle;">
+                                <span
+                                    style="font-size:12px;display:inline;line-height:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:400;letter-spacing:0.3px;vertical-align:middle">
+                                    Or sign in with Google
+                                </span>
+                            </button>
+                        </form>
+
+                        <br>
+                        <div class="text-center">
+    <p style="font-size:12px; line-height:20px; font-family: 'Roboto', sans-serif; font-weight:400; letter-spacing:0.3px; display: inline-block; margin: 0;">
+        Don't have an account? <a href="#" class="text-decoration-none ms-2">Sign up now</a>
+    </p>
+</div>
+
+                        <!-- Mobile unicorn images (shown only on small screens) -->
+                        <div class="mobile-unicorn-images">
+                            <img src="images/Avatar-UI-Unicorn-V2.png" alt="UI Unicorn logo" class="img-fluid">
+                            <img src="images/Group 3.png" alt="UI Unicorn" class="img-fluid">
+                        </div>
+                    </div>
+                    <footer class="d-flex justify-content-between" style="position:relative; top:26%">
+                        <div><img src="images/Figma.png" alt="figma"> <a href="https://www.figma.com/@uiunicorn"
+                                class="text-decoration-none"
+                                style="font-family: 'Roboto', sans-serif;font-size: 12px;line-height: 16px;letter-spacing: -0.4px;"
+                                target="_blank">@uiunicorn</a>
+                        </div>
+                        <div id="copyright" class="text-muted copy-mvr"
+                            style="font-family: 'Roboto', sans-serif;font-size: 12px;line-height: 16px;letter-spacing: -0.4px;display: inline;">
+                            &copy; Perfect Login 2021</div>
+                    </footer>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            icon.classList.toggle('bi-eye-fill');
+            icon.classList.toggle('bi-eye-slash-fill');
+        });
+    </script>
+</body>
+
+</html>
